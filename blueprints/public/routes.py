@@ -56,7 +56,14 @@ def _config_obj(tenant: Tenant):
 
 @public_bp.route("/")
 def landing():
-    tenant = _require_tenant()
+    if not g.tenant:
+        # No tenant context — serve the platform marketing homepage
+        platform_name   = current_app.config.get("PLATFORM_NAME",   os.getenv("PLATFORM_NAME",   "LaunchEngine"))
+        platform_domain = current_app.config.get("PLATFORM_DOMAIN", os.getenv("PLATFORM_DOMAIN", "yourplatform.com"))
+        return render_template("platform/home.html",
+                               platform_name=platform_name,
+                               platform_domain=platform_domain)
+    tenant = g.tenant
     return render_template("public/landing.html",
                            config=_config_obj(tenant),
                            tool=tenant.slug)
