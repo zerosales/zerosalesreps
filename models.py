@@ -12,6 +12,7 @@ Hierarchy:
 from datetime import datetime
 import secrets
 from flask_sqlalchemy import SQLAlchemy
+from sqlalchemy.ext.mutable import MutableDict
 from werkzeug.security import generate_password_hash, check_password_hash
 from flask_login import UserMixin
 
@@ -36,12 +37,12 @@ class Tenant(db.Model):
     hunter_api_key  = db.Column(db.String(128))
 
     # Lead magnet config (stored as JSON: title, description, file_url, button_text)
-    lead_magnet     = db.Column(db.JSON, default=dict)
+    lead_magnet = db.Column(MutableDict.as_mutable(db.JSON), default=dict)
 
     # Ideal Customer Profile — drives autonomous prospecting
     # icp keys: domains[], keywords[], job_titles[], industries[], company_size_min/max,
     #           auto_prospect (bool), daily_limit (int, default 25)
-    icp             = db.Column(db.JSON, default=dict)
+    icp = db.Column(MutableDict.as_mutable(db.JSON), default=dict)
 
     # Onboarding & growth tracking
     onboarding_status = db.Column(db.String(32), default="pending")
@@ -62,7 +63,7 @@ class Tenant(db.Model):
     # stripe_connect_status: not_connected | pending | connected
 
     # Tool config stored as JSON (replaces YAML files)
-    config = db.Column(db.JSON, default=dict)
+    config = db.Column(MutableDict.as_mutable(db.JSON), default=dict)
     # config keys: name, tagline, pain_point, from_email, from_name,
     #              logo_url, primary_color, urls{}, features[], testimonials[],
     #              pricing[], trial_days, stripe_prices{}

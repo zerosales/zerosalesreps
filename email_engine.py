@@ -58,6 +58,16 @@ def send_sequence_email(lead: Lead, step_def: dict, app) -> bool:
     """
     tenant = lead.tenant
 
+    if lead.unsubscribed:
+        log.warning("Not sending: lead %s has unsubscribed", lead.id)
+        return False
+    if (lead.source or "").startswith(("auto:", "hunter_io")):
+        log.warning("Not sending: lead %s is a found prospect with no opt-in", lead.id)
+        return False
+    if not tenant.get_config("email_enabled", True):
+        log.warning("Not sending: email is not enabled for tenant %s", tenant.id)
+        return False
+
     with app.app_context():
         # Build EmailLog record with tracking tokens
         log_entry = EmailLog(

@@ -34,7 +34,7 @@
 
   <div class="flex-grow-1 p-4" style="max-width:900px">
     <h4 class="fw-bold mb-1">Lead Capture</h4>
-    <p class="text-muted mb-4">Every channel below feeds leads directly into your automated email sequences.</p>
+    <p class="text-muted mb-4">Every channel below adds contacts to your list. Imported contacts are not emailed automatically.</p>
 
     {% with messages = get_flashed_messages(with_categories=true) %}
       {% for cat, msg in messages %}<div class="alert alert-{{ cat }} py-2 small mb-3">{{ msg }}</div>{% endfor %}
@@ -67,12 +67,12 @@
       <div class="fw-semibold small mb-2">JS Popup (paste before &lt;/body&gt;):</div>
       <div class="code-box mb-3">
         &lt;script src="{{ request.host_url.rstrip('/') }}/widget/{{ tenant.slug }}.js"&gt;&lt;/script&gt;
-        <button class="btn btn-sm btn-outline-secondary copy-btn" onclick="navigator.clipboard.writeText('<script src=\'{{ request.host_url.rstrip(\'/\') }}/widget/{{ tenant.slug }}.js\'></script>');this.textContent='Copied!'">Copy</button>
+        <button class="btn btn-sm btn-outline-secondary copy-btn" onclick="navigator.clipboard.writeText('<script src=\'{{ request.host_url.rstrip('/') }}/widget/{{ tenant.slug }}.js\'></script>');this.textContent='Copied!'">Copy</button>
       </div>
       <div class="fw-semibold small mb-2">Iframe (paste anywhere in your page):</div>
       <div class="code-box">
         &lt;iframe src="{{ request.host_url.rstrip('/') }}/embed/{{ tenant.slug }}" width="100%" height="420" frameborder="0"&gt;&lt;/iframe&gt;
-        <button class="btn btn-sm btn-outline-secondary copy-btn" onclick="navigator.clipboard.writeText('<iframe src=\'{{ request.host_url.rstrip(\'/\') }}/embed/{{ tenant.slug }}\' width=\'100%\' height=\'420\' frameborder=\'0\'></iframe>');this.textContent='Copied!'">Copy</button>
+        <button class="btn btn-sm btn-outline-secondary copy-btn" onclick="navigator.clipboard.writeText('<iframe src=\'{{ request.host_url.rstrip('/') }}/embed/{{ tenant.slug }}\' width=\'100%\' height=\'420\' frameborder=\'0\'></iframe>');this.textContent='Copied!'">Copy</button>
       </div>
     </div>
 
@@ -117,7 +117,7 @@
         <div class="channel-icon" style="background:#fef3c7">📋</div>
         <div>
           <div class="fw-semibold">CSV Bulk Import</div>
-          <div class="text-muted small">Upload a spreadsheet of prospects — all enter the nurture sequence automatically</div>
+          <div class="text-muted small">Upload a spreadsheet of prospects — saved to your list, not emailed automatically</div>
         </div>
       </div>
       <div class="text-muted small mb-3">

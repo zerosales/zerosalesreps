@@ -9,8 +9,10 @@ Routing strategy:
 """
 
 import os
-from flask import Flask, g, request, redirect, url_for
-from flask_login import LoginManager
+import re
+import secrets
+from flask import Flask, g, request, redirect, url_for, flash, render_template
+from flask_login import LoginManager, login_user
 from dotenv import load_dotenv
 
 from models import db, Tenant, TenantUser, SuperAdmin
@@ -120,6 +122,50 @@ def create_app():
     app.register_blueprint(api_bp,           url_prefix="/api")
     app.register_blueprint(tenant_admin_bp,  url_prefix="/dashboard")
     app.register_blueprint(super_admin_bp,   url_prefix="/superadmin")
+
+    # ── Self-serve signup (platform domain only) ──
+    @app.route("/register", methods=["GET", "POST"])
+    def register():
+        if g.tenant:
+            return redirect(url_for("public.landing"))
+        src = (request.values.get("src") or "direct")[:64]
+        name = request.form.get("name", "").strip()[:80]
+        email = request.form.get("email", "").strip().lower()
+        if request.method == "POST":
+            password = request.form.get("password", "")
+            if not name or "@" not in email:
+                flash("Enter your product name and a valid email address.", "danger")
+            elif len(password) < 8:
+                flash("Use a password of at least 8 characters.", "danger")
+            elif TenantUser.query.filter_by(email=email).first():
+                flash("That email already has an account. Please sign in.", "danger")
+            else:
+                user = _create_free_account(name, email, password, src)
+                login_user(user)
+                return redirect(url_for("tenant_admin.onboarding"))
+        return render_template("platform/register.html", src=src, name=name, email=email,
+                               platform_name=os.getenv("PLATFORM_NAME", "LaunchEngine"))
+
+    def _create_free_account(name, email, password, src):
+        base = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:40] or "product"
+        slug = base
+        while slug in ("www", "app", "admin", "api") or Tenant.query.filter_by(slug=slug).first():
+            slug = f"{base}-{secrets.token_hex(2)}"
+        tenant = Tenant(slug=slug, status="active", billing_email=email, config={
+            "name": name, "company": name, "tagline": "", "pain_point": "",
+            "from_name": name, "from_email": email, "primary_color": "#4F46E5",
+            "trial_days": 14, "urls": {}, "features": [], "testimonials": [],
+            "pricing": [], "stripe_prices": {},
+            "signup_source": src,
+            "email_enabled": False,   # sending is switched on per account by the platform owner
+        })
+        db.session.add(tenant)
+        db.session.flush()
+        user = TenantUser(tenant_id=tenant.id, email=email, role="admin")
+        user.set_password(password)
+        db.session.add(user)
+        db.session.commit()
+        return user
 
     # ── Root route ────────────────────────────────
     @app.route("/")

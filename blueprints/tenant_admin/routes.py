@@ -119,7 +119,7 @@ def dashboard():
     # Daily new leads last 30 days
     thirty_ago = datetime.utcnow() - timedelta(days=30)
     rows = (db.session.query(
-                cast(Lead.created_at, Date).label("day"),
+                func.date(Lead.created_at).label("day"),
                 func.count(Lead.id).label("cnt"))
             .filter(Lead.tenant_id == tenant.id, Lead.created_at >= thirty_ago)
             .group_by("day").order_by("day").all())
@@ -250,8 +250,11 @@ def send_email_manual(lead_id):
     step_def = get_step(seq, step)
     if step_def:
         step_def = dict(step_def, sequence_name=seq)
-        send_sequence_email(lead, step_def, current_app._get_current_object())
-        flash(f"Sent {seq} step {step}.", "success")
+        if send_sequence_email(lead, step_def, current_app._get_current_object()):
+            flash(f"Sent {seq} step {step}.", "success")
+        else:
+            flash("Not sent. Email is off for this account, the contact has not opted in "
+                  "or has unsubscribed, or delivery failed.", "danger")
     else:
         flash("Step not found.", "danger")
     return redirect(url_for("tenant_admin.lead_detail", lead_id=lead_id))
@@ -603,7 +606,7 @@ def onboarding():
                 tenant.icp = icp
             tenant.onboarding_status = "launched"
             db.session.commit()
-            flash("🚀 Growth Engine launched! Autonomous prospecting starts tomorrow morning.", "success")
+            flash("🚀 Growth Engine launched! New prospects are saved to your list; nothing is emailed to them.", "success")
             return redirect(url_for("tenant_admin.dashboard"))
 
         # fallback
@@ -616,8 +619,4 @@ def onboarding():
         current_step=current_step,
         config=tenant.config or {},
         icp=tenant.icp or {},
-        sendgrid_key=current_app.config.get("SENDGRID_API_KEY", ""),
-        smtp_host=current_app.config.get("SMTP_HOST", ""),
-        smtp_port=current_app.config.get("SMTP_PORT", 587),
-        smtp_user=current_app.config.get("SMTP_USER", ""),
     )

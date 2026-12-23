@@ -91,7 +91,7 @@ def platform_overview():
     from sqlalchemy import func, cast, Date
     thirty_ago = datetime.utcnow() - timedelta(days=30)
     tenant_rows = (db.session.query(
-                        cast(Tenant.created_at, Date).label("day"),
+                        func.date(Tenant.created_at).label("day"),
                         func.count(Tenant.id).label("cnt"))
                    .filter(Tenant.created_at >= thirty_ago)
                    .group_by("day").order_by("day").all())

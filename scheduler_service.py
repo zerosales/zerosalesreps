@@ -153,7 +153,7 @@ def _auto_prospect(app):
       2. Call Hunter.io domain-search for each domain
       3. Filter by job_title / industry matches
       4. Add net-new leads (skip duplicates) up to daily_limit
-      5. Enrol them in the 'nurture' sequence immediately
+      5. Hold them on the prospect list (no email is sent)
     """
     import requests
     from models import db, Tenant, Lead
@@ -285,7 +285,7 @@ def _hunter_keyword_search(api_key: str, keyword: str) -> list:
 def _add_prospect(tenant, prospect: dict, source: str, now: datetime) -> bool:
     """
     Insert a new Lead row if the email doesn't already exist for this tenant.
-    Enrolls in 'nurture' sequence starting in 1 hour.
+    Held on the prospect list; nothing is emailed.
     Returns True if a new lead was created, False if it was a duplicate.
     """
     from models import db, Lead
@@ -309,7 +309,8 @@ def _add_prospect(tenant, prospect: dict, source: str, now: datetime) -> bool:
         status        = "new",
         sequence_name = "nurture",
         sequence_step = 0,
-        next_email_at = now + timedelta(hours=1),
+        next_email_at = None,
+        sequence_paused = True,   # found prospects have not opted in: never auto-email
     )
     db.session.add(lead)
     try:

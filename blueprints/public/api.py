@@ -77,9 +77,6 @@ def _create_or_update_lead(tenant, data: dict, source_override=None) -> tuple:
 
     lead = Lead.query.filter_by(tenant_id=tenant.id, email=email).first()
     if lead:
-        if lead.unsubscribed:
-            lead.unsubscribed = False
-            db.session.commit()
         return lead, False, None   # duplicate — skipped
 
     sequence = data.get("sequence", "nurture")
@@ -95,7 +92,8 @@ def _create_or_update_lead(tenant, data: dict, source_override=None) -> tuple:
         utm_campaign  = data.get("utm_campaign"),
         sequence_name = sequence,
         sequence_step = 0,
-        next_email_at = datetime.utcnow(),
+        next_email_at = None,
+        sequence_paused = True,   # imported or found contacts are never auto-emailed
     )
     db.session.add(lead)
     return lead, True, None
@@ -251,7 +249,7 @@ def leads_import():
 #  GET /api/prospects/search — Hunter.io email finder
 # ─────────────────────────────────────────────
 
-@api_bp.route("/api/prospects/search")
+@api_bp.route("/prospects/search")
 @_tenant_admin_required
 def prospect_search():
     from models import TenantUser
@@ -324,7 +322,7 @@ def prospect_search():
 #  POST /api/prospects/add — Add Hunter result as lead
 # ─────────────────────────────────────────────
 
-@api_bp.route("/api/prospects/add", methods=["POST"])
+@api_bp.route("/prospects/add", methods=["POST"])
 @_tenant_admin_required
 def add_prospect():
     from models import TenantUser
@@ -342,7 +340,7 @@ def add_prospect():
         flash(f"Error: {error}", "danger")
     elif created:
         db.session.commit()
-        flash(f"Added {data['email']} to the {data['sequence']} sequence.", "success")
+        flash(f"Added {data['email']} to your prospect list. Nothing has been emailed.", "success")
     else:
         flash(f"{data['email']} already exists as a lead.", "info")
 

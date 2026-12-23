@@ -38,7 +38,7 @@
   <div class="text-center mb-4">
     <div style="font-size:2rem;margin-bottom:.5rem">🚀</div>
     <h4 class="fw-bold" style="color:#f1f5f9">Launch Your Growth Engine</h4>
-    <p class="text-muted small">5-minute setup. Once complete, your system finds and nurtures customers automatically.</p>
+    <p class="text-muted small">5-minute setup. Once complete, you can build a list of prospects and follow up with people who sign up.</p>
   </div>
 
   <!-- Step Bar -->
@@ -110,7 +110,7 @@
     {% if current_step == 2 %}
     <div class="card-dark">
       <h6 class="fw-semibold mb-1" style="color:#f1f5f9">Who is your ideal customer?</h6>
-      <p class="small text-muted mb-4">The engine searches for these people every morning and adds them to your nurture sequence.</p>
+      <p class="small text-muted mb-4">The engine searches for these people and saves them to your prospect list. It does not email them.</p>
 
       <div class="mb-3">
         <label class="form-label">Target Company Domains <span style="font-weight:400;text-transform:none;font-size:.7rem">(one per line)</span></label>
@@ -199,33 +199,7 @@
         </div>
       </div>
 
-      <div class="mb-3">
-        <label class="form-label">SendGrid API Key <span style="font-weight:400;text-transform:none;font-size:.7rem">(recommended)</span></label>
-        <input type="text" name="sendgrid_api_key" class="form-control font-monospace"
-               value="{{ sendgrid_key or '' }}" placeholder="SG.xxxx..."/>
-        <div class="form-text">Free up to 100 emails/day. <a href="https://sendgrid.com" target="_blank" style="color:#6366f1">Get a free key →</a></div>
-      </div>
-
-      <div class="mb-4">
-        <label class="form-label d-flex align-items-center gap-2 mb-2">
-          <span>Or use SMTP</span>
-          <span style="background:#334155;border-radius:4px;font-size:.65rem;padding:.1rem .4rem;color:#94a3b8">Optional</span>
-        </label>
-        <div class="row g-2">
-          <div class="col-md-6">
-            <input type="text" name="smtp_host" class="form-control" placeholder="smtp.gmail.com"
-                   value="{{ smtp_host or '' }}"/>
-          </div>
-          <div class="col-md-2">
-            <input type="number" name="smtp_port" class="form-control" placeholder="587"
-                   value="{{ smtp_port or '587' }}"/>
-          </div>
-          <div class="col-md-4">
-            <input type="text" name="smtp_user" class="form-control" placeholder="you@gmail.com"
-                   value="{{ smtp_user or '' }}"/>
-          </div>
-        </div>
-      </div>
+      <div class="form-text mb-4">Email sending is switched on per account during early access. Ask us to enable it.</div>
 
       <div class="check-item">
         <div class="check-icon" style="background:rgba(99,102,241,.15)"><i class="bi bi-envelope-check" style="color:#818cf8"></i></div>
