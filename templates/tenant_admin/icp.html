@@ -60,7 +60,7 @@
       <a href="/dashboard/" class="btn btn-sm" style="background:#1e293b;border:1px solid #334155;color:#94a3b8"><i class="bi bi-arrow-left"></i></a>
       <div>
         <h5 class="fw-bold mb-0" style="color:#f1f5f9">Ideal Customer Profile</h5>
-        <div class="text-muted small">Define who your engine searches for — automatically, every day</div>
+        <div class="text-muted small">Define who you want to reach</div>
       </div>
     </div>
 
@@ -77,10 +77,9 @@
         <div class="info-box d-flex gap-3">
           <i class="bi bi-robot fs-4" style="color:#6366f1;flex-shrink:0"></i>
           <div>
-            <strong style="color:#e2e8f0">How autonomous prospecting works:</strong>
-            Every morning at 6am your growth engine searches Hunter.io for people
-            matching this profile. New contacts are saved to your list and are not emailed —
-            no manual work required. You set the target once, the engine runs forever.
+            <strong style="color:#e2e8f0">How prospect search works:</strong>
+            Save your target profile here, then search a company domain with your Hunter.io key and choose who to add.
+            Added contacts are not emailed automatically. Daily automatic search is not available yet.
           </div>
         </div>
       </div>
@@ -90,7 +89,7 @@
         <!-- Target Domains -->
         <div class="card-dark p-4 mb-4">
           <h6 class="fw-semibold mb-1" style="color:#f1f5f9">Target Company Domains</h6>
-          <p class="small mb-3" style="color:#64748b">The engine will search these domains for decision-maker email addresses each day.</p>
+          <p class="small mb-3" style="color:#64748b">The companies you want to reach.</p>
           <label class="form-label">Domains <span style="font-weight:400;text-transform:none;font-size:.7rem">(one per line)</span></label>
           <textarea name="domains" class="form-control font-monospace" rows="5"
             placeholder="techcrunch.com&#10;stripe.com&#10;notion.so">{{ icp.get('domains', []) | join('\n') }}</textarea>
@@ -145,9 +144,9 @@
                 </label>
                 <span class="small" style="color:#94a3b8">
                   {% if icp.get('auto_prospect') %}
-                    <span style="color:#34d399">Active — engine searches daily</span>
+                    <span style="color:#34d399">Saved. Daily search is not available yet</span>
                   {% else %}
-                    Off — activate to run automatically
+                    Off. Daily search is not available yet
                   {% endif %}
                 </span>
               </div>

@@ -525,7 +525,7 @@ def icp_settings():
             tenant.onboarding_status = "icp_set"
 
         db.session.commit()
-        flash("ICP saved. Your growth engine will search for matching prospects daily.", "success")
+        flash("Profile saved. Search a company domain to find prospects.", "success")
         return redirect(url_for("tenant_admin.icp_settings"))
 
     return render_template("tenant_admin/icp.html",

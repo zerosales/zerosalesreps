@@ -204,8 +204,7 @@
       <div class="check-item">
         <div class="check-icon" style="background:rgba(99,102,241,.15)"><i class="bi bi-envelope-check" style="color:#818cf8"></i></div>
         <div class="small" style="color:#94a3b8">
-          Once email is configured, your nurture sequence starts automatically for every new lead.
-          <strong style="color:#e2e8f0">No manual sending.</strong>
+          Once sending is enabled, you can send emails from a lead's page. Automatic sequences are not available yet.
         </div>
       </div>
     </div>
@@ -216,15 +215,13 @@
     <div class="card-dark text-center">
       <div style="font-size:3rem;margin-bottom:1rem">🎯</div>
       <h5 class="fw-bold mb-2" style="color:#f1f5f9">Your Growth Engine is Ready</h5>
-      <p class="text-muted small mb-4">Here's what happens automatically from this point forward:</p>
+      <p class="text-muted small mb-4">Here's what you can do now:</p>
 
       <div class="text-start mb-4">
         {% for icon, color, title, desc in [
-          ('bi-search',           '#6366f1', 'Daily Prospecting',     'Hunter.io searches your ICP targets every morning at 6am UTC'),
-          ('bi-envelope-open',    '#f59e0b', 'Automated Nurturing',   'Every new lead enters your email sequence immediately'),
-          ('bi-hourglass-split',  '#8b5cf6', 'Trial Tracking',        'Leads that start trials get upgrade nudges; expired trials re-enter sequence'),
-          ('bi-currency-dollar',  '#10b981', 'Revenue Capture',       'Stripe webhooks upgrade leads to customers the moment they pay'),
-          ('bi-arrow-repeat',     '#3b82f6', 'Re-engagement',         'Leads inactive for 30+ days move to a win-back sequence automatically'),
+          ('bi-search',           '#6366f1', 'Search for prospects', 'Search company domains with your Hunter.io key'),
+          ('bi-envelope-open',    '#f59e0b', 'Collect sign-ups',     'People who use your signup page are added to your list'),
+          ('bi-send',             '#3b82f6', 'Follow up',            'Send emails from a lead page once sending is enabled'),
         ] %}
         <div class="check-item mb-2">
           <div class="check-icon" style="background:rgba(99,102,241,.1)"><i class="bi {{ icon }}" style="color:{{ color }}"></i></div>
