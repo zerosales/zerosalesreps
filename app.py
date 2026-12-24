@@ -11,7 +11,7 @@ Routing strategy:
 import os
 import re
 import secrets
-from flask import Flask, g, request, redirect, url_for, flash, render_template
+from flask import Flask, g, request, redirect, url_for, flash, render_template, abort
 from flask_login import LoginManager, login_user
 from dotenv import load_dotenv
 
@@ -122,6 +122,14 @@ def create_app():
     app.register_blueprint(api_bp,           url_prefix="/api")
     app.register_blueprint(tenant_admin_bp,  url_prefix="/dashboard")
     app.register_blueprint(super_admin_bp,   url_prefix="/superadmin")
+
+    # ── Legal pages (platform domain only) ──
+    @app.route("/privacy", endpoint="privacy")
+    @app.route("/terms", endpoint="terms")
+    def legal_page():
+        if g.tenant:
+            abort(404)
+        return render_template(f"platform/{request.endpoint}.html")
 
     # ── Self-serve signup (platform domain only) ──
     @app.route("/register", methods=["GET", "POST"])
